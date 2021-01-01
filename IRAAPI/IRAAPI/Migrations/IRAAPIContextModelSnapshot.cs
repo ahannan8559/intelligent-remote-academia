@@ -295,10 +295,6 @@ namespace IRAAPI.Migrations
                         .HasColumnType("int")
                         .HasColumnName("class_id");
 
-                    b.Property<int>("ContentId")
-                        .HasColumnType("int")
-                        .HasColumnName("content_id");
-
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2")
                         .HasColumnName("date");
@@ -312,8 +308,10 @@ namespace IRAAPI.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("guid");
 
-                    b.Property<int?>("LectureContentId")
-                        .HasColumnType("int");
+                    b.Property<string>("References")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("references");
 
                     b.Property<int>("SessionId")
                         .HasColumnType("int")
@@ -342,8 +340,6 @@ namespace IRAAPI.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("ClassId");
-
-                    b.HasIndex("LectureContentId");
 
                     b.HasIndex("SessionId");
 
@@ -475,46 +471,6 @@ namespace IRAAPI.Migrations
                     b.ToTable("Fee_Challan");
                 });
 
-            modelBuilder.Entity("IRAAPI.Models.File", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int")
-                        .HasColumnName("id")
-                        .UseIdentityColumn();
-
-                    b.Property<DateTime>("Date")
-                        .HasColumnType("datetime2")
-                        .HasColumnName("date");
-
-                    b.Property<string>("Extension")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("extension");
-
-                    b.Property<Guid>("Guid")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("guid");
-
-                    b.Property<string>("Orginal_Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("original_name");
-
-                    b.Property<string>("Path")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("path");
-
-                    b.Property<int>("Size")
-                        .HasColumnType("int")
-                        .HasColumnName("size");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Files");
-                });
-
             modelBuilder.Entity("IRAAPI.Models.Grade", b =>
                 {
                     b.Property<int>("Id")
@@ -621,7 +577,7 @@ namespace IRAAPI.Migrations
                     b.ToTable("Grade_Types");
                 });
 
-            modelBuilder.Entity("IRAAPI.Models.LectureContent", b =>
+            modelBuilder.Entity("IRAAPI.Models.LectureContentFile", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -629,24 +585,47 @@ namespace IRAAPI.Migrations
                         .HasColumnName("id")
                         .UseIdentityColumn();
 
-                    b.Property<int>("FileId")
+                    b.Property<int>("CourseOutlineId")
                         .HasColumnType("int")
-                        .HasColumnName("file_id");
+                        .HasColumnName("course_outline_id");
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("date");
+
+                    b.Property<string>("Extension")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("extension");
 
                     b.Property<Guid>("Guid")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("guid");
 
-                    b.Property<string>("References")
+                    b.Property<string>("Logical_Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
-                        .HasColumnName("references");
+                        .HasColumnName("logical_name");
+
+                    b.Property<string>("Orginal_Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("original_name");
+
+                    b.Property<string>("Path")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("path");
+
+                    b.Property<int>("Size")
+                        .HasColumnType("int")
+                        .HasColumnName("size");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("FileId");
+                    b.HasIndex("CourseOutlineId");
 
-                    b.ToTable("LectureContents");
+                    b.ToTable("LectureContentFiles");
                 });
 
             modelBuilder.Entity("IRAAPI.Models.Parent", b =>
@@ -1261,10 +1240,6 @@ namespace IRAAPI.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("IRAAPI.Models.LectureContent", "LectureContent")
-                        .WithMany()
-                        .HasForeignKey("LectureContentId");
-
                     b.HasOne("IRAAPI.Models.Session", "Session")
                         .WithMany()
                         .HasForeignKey("SessionId")
@@ -1282,8 +1257,6 @@ namespace IRAAPI.Migrations
                         .HasForeignKey("TermsId");
 
                     b.Navigation("Class");
-
-                    b.Navigation("LectureContent");
 
                     b.Navigation("Session");
 
@@ -1373,15 +1346,15 @@ namespace IRAAPI.Migrations
                     b.Navigation("Subject");
                 });
 
-            modelBuilder.Entity("IRAAPI.Models.LectureContent", b =>
+            modelBuilder.Entity("IRAAPI.Models.LectureContentFile", b =>
                 {
-                    b.HasOne("IRAAPI.Models.File", "File")
+                    b.HasOne("IRAAPI.Models.CourseOutline", "CourseOutline")
                         .WithMany()
-                        .HasForeignKey("FileId")
+                        .HasForeignKey("CourseOutlineId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("File");
+                    b.Navigation("CourseOutline");
                 });
 
             modelBuilder.Entity("IRAAPI.Models.ParentLogin", b =>
