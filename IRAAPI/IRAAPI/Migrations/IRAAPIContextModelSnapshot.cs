@@ -939,6 +939,11 @@ namespace IRAAPI.Migrations
                         .HasColumnType("int")
                         .HasColumnName("application_id");
 
+                    b.Property<string>("ContentType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("content_type");
+
                     b.Property<DateTime>("Date")
                         .HasColumnType("datetime2")
                         .HasColumnName("date");
@@ -957,11 +962,6 @@ namespace IRAAPI.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("orignal_name");
-
-                    b.Property<string>("Path")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)")
-                        .HasColumnName("path");
 
                     b.Property<double>("Size")
                         .HasColumnType("float")
