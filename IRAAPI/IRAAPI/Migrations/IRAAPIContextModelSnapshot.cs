@@ -942,11 +942,20 @@ namespace IRAAPI.Migrations
                         .HasColumnType("int")
                         .HasColumnName("session_id");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_id");
+
+                    b.Property<string>("UserId1")
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ClassId");
 
                     b.HasIndex("SessionId");
+
+                    b.HasIndex("UserId1");
 
                     b.ToTable("Students");
                 });
@@ -1702,9 +1711,15 @@ namespace IRAAPI.Migrations
                         .HasConstraintName("FK_Students_Sessions")
                         .IsRequired();
 
+                    b.HasOne("IRAAPI.Authentication.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId1");
+
                     b.Navigation("Class");
 
                     b.Navigation("Session");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("IRAAPI.Models.StudentApplication", b =>
