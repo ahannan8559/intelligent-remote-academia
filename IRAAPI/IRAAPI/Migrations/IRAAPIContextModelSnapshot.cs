@@ -1205,7 +1205,16 @@ namespace IRAAPI.Migrations
                         .HasColumnType("varchar(100)")
                         .HasColumnName("specialization");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_id");
+
+                    b.Property<string>("UserId1")
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId1");
 
                     b.ToTable("Teachers");
                 });
@@ -1734,6 +1743,15 @@ namespace IRAAPI.Migrations
                     b.Navigation("GradeType");
 
                     b.Navigation("Subject");
+                });
+
+            modelBuilder.Entity("IRAAPI.Models.Teacher", b =>
+                {
+                    b.HasOne("IRAAPI.Authentication.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId1");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("IRAAPI.Models.TeacherSubjectAlloc", b =>
