@@ -768,7 +768,16 @@ namespace IRAAPI.Migrations
                         .HasColumnType("varchar(100)")
                         .HasColumnName("profile_picture");
 
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("user_id");
+
+                    b.Property<string>("UserId1")
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("Id");
+
+                    b.HasIndex("UserId1");
 
                     b.ToTable("Parents");
                 });
@@ -1649,6 +1658,15 @@ namespace IRAAPI.Migrations
                         .IsRequired();
 
                     b.Navigation("CourseOutline");
+                });
+
+            modelBuilder.Entity("IRAAPI.Models.Parent", b =>
+                {
+                    b.HasOne("IRAAPI.Authentication.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId1");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("IRAAPI.Models.ParentLogin", b =>
