@@ -1889,7 +1889,7 @@ namespace IRAAPI.Migrations
             modelBuilder.Entity("IRAAPI.Models.PTMParticipants", b =>
                 {
                     b.HasOne("IRAAPI.Models.PTM", "PTM")
-                        .WithMany()
+                        .WithMany("PTMParticipants")
                         .HasForeignKey("PTMId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -2131,6 +2131,11 @@ namespace IRAAPI.Migrations
             modelBuilder.Entity("IRAAPI.Models.GradeType", b =>
                 {
                     b.Navigation("SubjectGradeTypeAllocs");
+                });
+
+            modelBuilder.Entity("IRAAPI.Models.PTM", b =>
+                {
+                    b.Navigation("PTMParticipants");
                 });
 
             modelBuilder.Entity("IRAAPI.Models.SecurityQuestion", b =>
