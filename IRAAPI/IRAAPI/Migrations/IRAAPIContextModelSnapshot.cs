@@ -843,8 +843,8 @@ namespace IRAAPI.Migrations
                         .HasColumnType("int")
                         .HasColumnName("parent_id");
 
-                    b.Property<string>("StartTime")
-                        .HasColumnType("nvarchar(max)")
+                    b.Property<DateTime>("StartTime")
+                        .HasColumnType("datetime2")
                         .HasColumnName("start_time");
 
                     b.HasKey("Id");
