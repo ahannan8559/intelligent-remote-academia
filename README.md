@@ -97,12 +97,3 @@ IRAAPI/IRAAPI/appsettings.json
 // Connection String format:
 "Default" : "<enter your connection string here>";
 ```
-
-## Authors
-List of contributors who participated in this project:
-
- - **Arslan Yousaf** - *Worked on developing backend api, database design and api integrations*
- - **Zainab** - *Worked on developing backend api, database design and realtime web functionality*
- - **Daniyal Ahmed** - *Worked on testing backend api's and frontend*
- - **Sohaib Salman** - *Worked on developing frontend, backend, mobile app and api integrations*
- - **Tehreem Akhter** - *Worked on developing frontend, api integrations and realtime web functionality*
